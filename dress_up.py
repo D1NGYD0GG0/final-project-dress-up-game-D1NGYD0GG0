@@ -34,6 +34,30 @@ def shade(color, amount):
     return tuple(max(0, min(255, c + amount)) for c in color)
 
 
+def draw_hair_back(s, style, col):
+    if style == "Long":
+        pygame.draw.rect(s, col, (CX - 50, 105, 100, 140), border_radius=40)
+
+
+def draw_hair_front(s, style, col):
+    if style == "Bald":
+        return
+    if style in ("Short", "Long", "Bun"):
+        pygame.draw.ellipse(s, col, (CX - 46, 100, 92, 48))
+        pygame.draw.polygon(s, col, [(CX - 46, 125), (CX - 20, 140), (CX + 10, 128),
+                                     (CX + 30, 140), (CX + 46, 125), (CX + 46, 110),
+                                     (CX - 46, 110)])
+    if style == "Bun":
+        pygame.draw.circle(s, col, (CX, 92), 18)
+    if style == "Spiky":
+        pts = [(CX - 44, 135)]
+        for i in range(6):
+            x = CX - 44 + i * 17.6
+            pts += [(x + 4, 90), (x + 13, 125)]
+        pts.append((CX + 44, 135))
+        pygame.draw.polygon(s, col, pts)
+
+
 
 
 
