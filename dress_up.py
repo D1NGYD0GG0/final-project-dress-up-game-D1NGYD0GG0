@@ -110,6 +110,19 @@ def draw_bottom(s, style, col):
         pygame.draw.rect(s, dark, (CX - 40, 290, 80, 12))
 
 
+def draw_shoes(s, style, col):
+    dark = shade(col, -50)
+    if style == "Sneakers":
+        for x in (CX - 50, CX + 2):
+            pygame.draw.rect(s, col, (x, 446, 48, 22), border_radius=10)
+            pygame.draw.rect(s, (250, 250, 250), (x, 462, 48, 8), border_radius=4)
+    elif style == "Boots":
+        for x in (CX - 42, CX + 4):
+            pygame.draw.rect(s, col, (x, 408, 38, 62), border_radius=6)
+            pygame.draw.rect(s, dark, (x, 408, 38, 10))
+            pygame.draw.rect(s, dark, (x - 6, 456, 50, 14), border_radius=6)
+
+
 
 
 
