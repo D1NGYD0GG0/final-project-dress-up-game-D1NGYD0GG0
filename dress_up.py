@@ -30,6 +30,10 @@ CATEGORIES = {
 CX = 260
 
 
+def shade(color, amount):
+    return tuple(max(0, min(255, c + amount)) for c in color)
+
+
 
 
 
