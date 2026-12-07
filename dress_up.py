@@ -94,6 +94,22 @@ def draw_top(s, style, col):
         pygame.draw.rect(s, dark, (CX - 26, 262, 52, 24), 2, border_radius=6)
 
 
+def draw_bottom(s, style, col):
+    dark = shade(col, -40)
+    if style == "Pants":
+        pygame.draw.rect(s, col, (CX - 40, 290, 38, 162))
+        pygame.draw.rect(s, col, (CX + 2, 290, 38, 162))
+        pygame.draw.rect(s, dark, (CX - 40, 290, 80, 12))
+    elif style == "Shorts":
+        pygame.draw.rect(s, col, (CX - 40, 290, 38, 80), border_radius=4)
+        pygame.draw.rect(s, col, (CX + 2, 290, 38, 80), border_radius=4)
+        pygame.draw.rect(s, dark, (CX - 40, 290, 80, 12))
+    elif style == "Skirt":
+        pygame.draw.polygon(s, col, [(CX - 40, 290), (CX + 40, 290),
+                                     (CX + 62, 390), (CX - 62, 390)])
+        pygame.draw.rect(s, dark, (CX - 40, 290, 80, 12))
+
+
 
 
 
