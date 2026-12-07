@@ -123,6 +123,29 @@ def draw_shoes(s, style, col):
             pygame.draw.rect(s, dark, (x - 6, 456, 50, 14), border_radius=6)
 
 
+def draw_character(s, look):
+    """look: {category: (style_name, color)}"""
+    pygame.draw.rect(s, SKIN, (CX - 8, 180, 16, 24))
+    pygame.draw.rect(s, SKIN, (CX - 40, 198, 80, 100), border_radius=8)
+    pygame.draw.rect(s, SKIN, (CX - 60, 200, 20, 110), border_radius=8)
+    pygame.draw.rect(s, SKIN, (CX + 40, 200, 20, 110), border_radius=8)
+    pygame.draw.rect(s, SKIN, (CX - 38, 290, 36, 165))
+    pygame.draw.rect(s, SKIN, (CX + 2, 290, 36, 165))
+    pygame.draw.rect(s, (200, 170, 140), (CX - 38, 290, 76, 12))
+
+    draw_hair_back(s, *look["Hair"])
+    pygame.draw.circle(s, SKIN, (CX, 150), 42)
+    pygame.draw.circle(s, INK, (CX - 15, 152), 4)
+    pygame.draw.circle(s, INK, (CX + 15, 152), 4)
+    pygame.draw.arc(s, INK, (CX - 14, 158, 28, 18), 3.4, 6.0, 2)
+    draw_hair_front(s, *look["Hair"])
+
+    draw_bottom(s, *look["Bottom"])
+    draw_shoes(s, *look["Shoes"])
+    draw_top(s, *look["Top"])
+    draw_hat(s, *look["Hat"])
+
+
 
 
 
