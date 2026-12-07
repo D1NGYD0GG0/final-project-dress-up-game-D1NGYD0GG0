@@ -58,6 +58,24 @@ def draw_hair_front(s, style, col):
         pygame.draw.polygon(s, col, pts)
 
 
+def draw_hat(s, style, col):
+    if style == "None":
+        return
+    dark = shade(col, -40)
+    if style == "Cap":
+        pygame.draw.ellipse(s, col, (CX - 46, 92, 92, 52))
+        pygame.draw.rect(s, dark, (CX - 5, 122, 62, 9), border_radius=4)
+    elif style == "Beanie":
+        pygame.draw.ellipse(s, col, (CX - 46, 88, 92, 60))
+        pygame.draw.rect(s, dark, (CX - 46, 123, 92, 16), border_radius=6)
+        pygame.draw.circle(s, dark, (CX, 88), 9)
+    elif style == "Crown":
+        pts = [(CX - 34, 112), (CX - 34, 80), (CX - 17, 98), (CX, 76),
+               (CX + 17, 98), (CX + 34, 80), (CX + 34, 112)]
+        pygame.draw.polygon(s, col, pts)
+        pygame.draw.polygon(s, dark, pts, 2)
+
+
 
 
 
