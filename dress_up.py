@@ -76,6 +76,24 @@ def draw_hat(s, style, col):
         pygame.draw.polygon(s, dark, pts, 2)
 
 
+def draw_top(s, style, col):
+    dark = shade(col, -40)
+    if style == "Tee":
+        pygame.draw.rect(s, col, (CX - 42, 198, 84, 98), border_radius=8)
+        pygame.draw.rect(s, col, (CX - 64, 198, 26, 44), border_radius=8)
+        pygame.draw.rect(s, col, (CX + 38, 198, 26, 44), border_radius=8)
+    elif style == "Tank":
+        pygame.draw.rect(s, col, (CX - 36, 205, 72, 91), border_radius=8)
+        pygame.draw.rect(s, col, (CX - 30, 198, 12, 14))
+        pygame.draw.rect(s, col, (CX + 18, 198, 12, 14))
+    elif style == "Hoodie":
+        pygame.draw.ellipse(s, dark, (CX - 32, 190, 64, 26))
+        pygame.draw.rect(s, col, (CX - 44, 200, 88, 104), border_radius=8)
+        pygame.draw.rect(s, col, (CX - 66, 200, 24, 118), border_radius=10)
+        pygame.draw.rect(s, col, (CX + 42, 200, 24, 118), border_radius=10)
+        pygame.draw.rect(s, dark, (CX - 26, 262, 52, 24), 2, border_radius=6)
+
+
 
 
 
